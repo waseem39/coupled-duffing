@@ -17,7 +17,7 @@ python scripts/Quickstart.py
 
 ## Replay the full study
 
-Use Linux or WSL. Download both ZIPs and SHA256SUMS.txt from [release v1.0.0](https://github.com/waseem39/coupled-duffing/releases/tag/v1.0.0) into a clean folder named `data`. Use the current scripts with the data assets from that release. Only load trusted checkpoints.
+Use Linux or WSL. Download both ZIPs and SHA256SUMS.txt from [release v1.0.1](https://github.com/waseem39/coupled-duffing/releases/tag/v1.0.1) into a clean folder named `data`. Use the current scripts with the data assets from that release. Only load trusted checkpoints.
 
 ```bash
 python -m pip install -r requirements.txt
