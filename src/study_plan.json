@@ -1,0 +1,89 @@
+{
+  "version": "fixed_comprehensive_study_v2_before_any_fit",
+  "base": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "lengths": [
+      500,
+      1500,
+      3000
+    ],
+    "batch_size": 64,
+    "max_epochs": 30,
+    "patience": 8,
+    "min_delta": 0.0001,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.03,
+    "dropout": 0.2,
+    "optimizer": "AdamW",
+    "gradient_clip": 1.0,
+    "width": 32,
+    "heads": 4,
+    "layers": 1,
+    "cnn_base": 16,
+    "class_weighted": true,
+    "duplicate_balancing": false,
+    "torch_threads": 1,
+    "initial_comparison_models": [
+      "cnn_transformer",
+      "full"
+    ],
+    "best_length_controls": [
+      "cnn_mlp",
+      "transformer_mlp",
+      "gru",
+      "lstm",
+      "cnn_spectral_gru",
+      "cnn_spectral_lstm",
+      "raw_time_cnn_transformer"
+    ],
+    "refinements": [
+      "per_window_normalization",
+      "noise_training"
+    ],
+    "selected_by": "Maximum three-seed mean validation macro-F1; neutral argmax; no heldout-score tuning.",
+    "family_experiment": "Matched-size and matched-class training subsets: concentrated versus broadly spread parameter blocks, 500-point windows, 3 seeds; diagnostic controls excluded from primary selection.",
+    "heldout": "Every independent test/OOD prediction waits until the final primary selection and weight hashes are frozen."
+  },
+  "length_study": "CNN+spectral Transformer and full CNN+spectral Transformer+MLP at 500/1500/3000, each with all 3 seeds; independent fits.",
+  "choose_length": "Best three-seed validation macro-F1 among the six model/length combinations. All controls then use that length.",
+  "fixed_controls": [
+    "cnn",
+    "transformer",
+    "mlp",
+    "cnn_mlp",
+    "transformer_mlp",
+    "gru",
+    "lstm",
+    "gru_mlp",
+    "lstm_mlp",
+    "cnn_spectral_gru",
+    "cnn_spectral_lstm",
+    "cnn_spectral_gru_mlp",
+    "cnn_spectral_lstm_mlp",
+    "raw_time_cnn_transformer",
+    "raw_time_full"
+  ],
+  "primary_base_eligible": [
+    "cnn_mlp",
+    "transformer_mlp",
+    "cnn_transformer",
+    "full"
+  ],
+  "tokenization": "All input points enter the raw CNN and full native FFT. Shared five-bin patch projection is adaptively averaged to at most 100 tokens for attention and representation-matched recurrent controls. 500-point spectral models have 50 tokens; 1500/3000 have 100. This keeps trainable capacity fixed and bounds attention cost; stand-alone raw GRU/LSTM retain all five-point tokens.",
+  "bounded_refinements": [
+    "sequence_per_window_normalization",
+    "training_noise_30_20_dB",
+    "class_block_loss"
+  ],
+  "primary_selection": "Best three-seed validation macro-F1 among the four base hybrids and their three declared refinement configurations. Neutral argmax. No test scores read.",
+  "family_control": "At 500 points, fixed CNN+spectral Transformer on concentrated and diverse matched-size, matched-label-count subsets. Not eligible for primary selection.",
+  "final_policy_recurrent_controls": "If a refinement wins, repeat GRU/LSTM controls with its exact loss/noise/normalization policy, preserving the CNN and feature MLP branches of an attention-based primary. For a CNN+MLP primary, compare raw GRU/LSTM+MLP with the same 64-value encoder output and classifier.",
+  "holdout": "All independent ID/OOD predictions wait for final selection_frozen.json, including every follow-up control.",
+  "old_baseline": "Frozen historical 500-point predictor evaluated only after selection, on exactly the new heldout cases. It uses its own saved original scalers.",
+  "no_rossler": true
+}

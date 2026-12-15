@@ -1,0 +1,56 @@
+{
+  "class_names": {
+    "0": "Regular",
+    "1": "Chaotic",
+    "2": "Hyperchaotic"
+  },
+  "state_names": [
+    "x1",
+    "v1",
+    "x2",
+    "v2"
+  ],
+  "parameter_names": [
+    "delta",
+    "alpha1",
+    "beta1",
+    "alpha2",
+    "beta2",
+    "k",
+    "gamma",
+    "omega"
+  ],
+  "feature_names": [
+    "mean_x1",
+    "std_x1",
+    "mean_x2",
+    "std_x2",
+    "range_x1",
+    "range_x2",
+    "peak_count_x1",
+    "peak_count_x2",
+    "peak_height_std_x1",
+    "peak_height_std_x2",
+    "spread_product_x1_v1",
+    "spread_product_x2_v2",
+    "pearson_x1_v1",
+    "pearson_x2_v2",
+    "pearson_x1_x2",
+    "mean_square_centered_x1",
+    "spectral_entropy_x1",
+    "spectral_entropy_x2"
+  ],
+  "observation_lengths": [
+    500,
+    1500,
+    3000
+  ],
+  "observation_dt": 0.1,
+  "observed_endpoint_spans": [
+    49.9,
+    149.9,
+    299.9
+  ],
+  "spectrum": "Four conditional state exponents, sorted descending, independently verified at h=.005.",
+  "class_resolution": "0/1/at least2 resolved positive exponents at .002, with conservative bands and stable labels at .001/.004. Regular means no resolved positive exponent at this finite resolution."
+}

@@ -1,0 +1,8726 @@
+{
+  "version": "duffing_diverse_blocks_long_windows_v1",
+  "seed": 2026111201,
+  "parameter_ranges": {
+    "delta": [
+      0.008,
+      0.16
+    ],
+    "alpha1": [
+      0.8,
+      1.5
+    ],
+    "beta1": [
+      0.8,
+      2.0
+    ],
+    "alpha2": [
+      -0.8,
+      -0.1
+    ],
+    "beta2": [
+      0.8,
+      2.0
+    ],
+    "k": [
+      0.05,
+      1.2
+    ],
+    "gamma": [
+      0.6,
+      5.0
+    ],
+    "omega": [
+      0.6,
+      1.8
+    ]
+  },
+  "numerical": {
+    "h": 0.01,
+    "verification_h": 0.005,
+    "transient_time": 300.0,
+    "min_le_time": 1000.0,
+    "max_le_time": 20000.0,
+    "block_time": 50.0,
+    "decision_interval": 250.0,
+    "consecutive_checks": 2,
+    "qr_interval": 0.5,
+    "sequence_dt": 0.1,
+    "sequence_lengths": [
+      500,
+      1500,
+      3000
+    ],
+    "positive_tol": 0.002,
+    "threshold_sensitivity_factors": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "convergence_atol": 0.002,
+    "convergence_rtol": 0.1,
+    "trace_tol": 2e-05,
+    "verification_atol": 0.003,
+    "verification_rtol": 0.1,
+    "checkpoint_interval": 1000.0,
+    "state_bound": 100.0
+  },
+  "learning": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "lengths": [
+      500,
+      1500,
+      3000
+    ],
+    "batch_size": 64,
+    "max_epochs": 30,
+    "patience": 8,
+    "min_delta": 0.0001,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.03,
+    "dropout": 0.2,
+    "optimizer": "AdamW",
+    "gradient_clip": 1.0,
+    "width": 32,
+    "heads": 4,
+    "layers": 1,
+    "cnn_base": 16,
+    "class_weighted": true,
+    "duplicate_balancing": false,
+    "torch_threads": 1,
+    "initial_comparison_models": [
+      "cnn_transformer",
+      "full"
+    ],
+    "best_length_controls": [
+      "cnn_mlp",
+      "transformer_mlp",
+      "gru",
+      "lstm",
+      "cnn_spectral_gru",
+      "cnn_spectral_lstm",
+      "raw_time_cnn_transformer"
+    ],
+    "refinements": [
+      "per_window_normalization",
+      "noise_training"
+    ],
+    "selected_by": "Maximum three-seed mean validation macro-F1; neutral argmax; no heldout-score tuning.",
+    "family_experiment": "Matched-size and matched-class training subsets: concentrated versus broadly spread parameter blocks, 500-point windows, 3 seeds; diagnostic controls excluded from primary selection.",
+    "heldout": "Every independent test/OOD prediction waits until the final primary selection and weight hashes are frozen."
+  },
+  "blocks": [
+    {
+      "block_id": "main_d3_k3_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g1_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g0_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g0_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g3_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g0_w2",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g0_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g0_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g0_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g3_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g1_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g3_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g0_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g3_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g3_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g3_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g3_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g2_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g2_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g3_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g0_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g2_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g0_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g2_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g0_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g3_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g0_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g0_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g3_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g1_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g1_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g2_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g2_w2",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g1_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g1_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g2_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g2_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g1_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g3_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g3_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g3_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g2_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g1_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g3_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g2_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g0_w2",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g2_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g3_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g3_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g0_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g1_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g2_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g2_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g3_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g1_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g1_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g2_w2",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g2_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g0_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g3_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g3_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g3_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g3_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g1_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g2_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g0_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        0,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g2_w0",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g3_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g2_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g0_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g2_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k3_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g0_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k3_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        3,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g2_w2",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g2_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k1_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k2_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        2,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g0_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g1_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g0_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g2_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g3_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k1_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k1_g3_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k0_g3_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g3_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g3_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g2_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g0_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g3_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g2_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g2_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g2_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g0_w0",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g0_w1",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g2_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d2_k1_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g0_w3",
+      "role": "validation",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k0_g3_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g1_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k1_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g1_w2",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g1_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k0_g1_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g0_w1",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k2_g2_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g0_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k0_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k0_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k1_g2_w3",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k2_g0_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s0_k3_g1_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        0,
+        3,
+        1,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 0,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k3_g3_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        3,
+        3,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k1_g1_w0",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k3_g2_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        2,
+        3,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k1_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k0_g1_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k2_g2_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_delta_s1_k0_g0_w1",
+      "role": "ood_delta",
+      "domain": "ood_delta",
+      "cells": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "bins": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "delta_side": 1,
+      "target_accepted": 8,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g0_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g3_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        3,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g2_w3",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        2,
+        3
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d0_k2_g2_w0",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d2_k0_g1_w0",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k1_g1_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d3_k0_g0_w3",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d3_k3_g0_w2",
+      "role": "train",
+      "domain": "main",
+      "cells": [
+        3,
+        3,
+        0,
+        2
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "main_d1_k2_g2_w1",
+      "role": "id_test",
+      "domain": "main",
+      "cells": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "bins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "target_accepted": 40,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d1_k1_g1_w1",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    },
+    {
+      "block_id": "ood_k_d0_k0_g3_w2",
+      "role": "ood_coupling",
+      "domain": "ood_coupling",
+      "cells": [
+        0,
+        0,
+        3,
+        2
+      ],
+      "bins": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "target_accepted": 12,
+      "max_attempts": 1024
+    }
+  ],
+  "accepted_targets": {
+    "train": 7040,
+    "validation": 1600,
+    "id_test": 1600,
+    "ood_coupling": 1536,
+    "ood_delta": 512
+  },
+  "main_target": 10240,
+  "total_target": 12288,
+  "grouping": "One fixed damping/coupling/forcing block is one conservative parameter-family group. This is an operational grouping, not proof of distinct topological attractors.",
+  "split": "176/40/40 main blocks assigned to training/validation/ID before any generation; no group may cross roles.",
+  "geometry": "15% guard on each primary cell edge; at least 0.075 normalized-coordinate separation between different main blocks. Remaining stiffness coefficients and ICs cover their full stated ranges.",
+  "quota": "Fixed accepted count per block, independent of class and model performance. Every rejection is retained. No forced labels.",
+  "longer_windows": "Same endpoint and dt=0.1: final 500/1500/3000 points of each accepted 3000-point observation; one simulation stays in one split for every length.",
+  "observation_dtype": "float32 after numerical acceptance; 18 features are computed from the quantized observed window promoted to float64.",
+  "old_data": "No previous trajectory is used for training, normalization or model selection in this study.",
+  "weak_chaos": "All numerically accepted weak cases retained. LE1<0.03 is diagnostic metadata, not a class boundary.",
+  "ood": "Only Duffing: unseen coupling [1.35,2] or damping [0.003,0.006] / [0.18,0.28]. All classes are determined by independent numerical verification.",
+  "reviewer_scopes": [
+    "ground-truth spectrum",
+    "leakage and grouping",
+    "phase geometry and basins",
+    "18-feature dependence",
+    "required ablations",
+    "matched recurrent controls",
+    "noise 30/20/10 dB",
+    "unseen Duffing",
+    "latency including observation-duration limits",
+    "numerical and architecture consistency",
+    "reproducibility and resumption"
+  ]
+}
