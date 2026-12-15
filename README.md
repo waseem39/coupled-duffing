@@ -2,19 +2,30 @@
 
 Explore regular, chaotic and hyperchaotic motion in two coupled, periodically driven Duffing oscillators. The first oscillator is forced directly. The second responds through coupling.
 
-**Start with [Quickstart.ipynb](Quickstart.ipynb).** Open it in [Google Colab](https://colab.research.google.com/) and run all cells. Three embedded trajectories illustrate the labels and phase portraits. No release downloads or model weights are needed for this demo.
+## Run the three-class example
 
-![Hyperchaotic example showing the last 500 displacement samples and all 3000 phase points](examples/phase.png)
+From the repository root, run these commands in a Python 3.12 environment.
 
-## Choose a workflow
+```bash
+python -m pip install numpy matplotlib
+python scripts/Quickstart.py
+```
 
-| Goal | Entry point | Inputs |
-|---|---|---|
-| Inspect the three examples | [Quickstart](Quickstart.ipynb) | Embedded data, NumPy and Matplotlib |
-| Read the original results | [Study notebook](Duffing_Study.ipynb) | Saved outputs in the notebook |
-| Verify results and rerun inference | Study notebook, cells 1–23 and 26 | Both release ZIPs |
-| Generate new simulations | [Numerical workflow](#fresh-simulations) | Source and calibration bank in this repository |
-| Repeat training and evaluation including the historical predictor | Study notebook, cell 25 after setup | Both ZIPs, including historical weights and scalers |
+[Quickstart.py](scripts/Quickstart.py) reads three original trajectories, checks their stored labels at three thresholds and saves three PNGs under `work/figures/`. It does not retrain a model.
+
+![Hyperchaotic example](examples/phase.png)
+
+## Replay the full study
+
+Use Linux or WSL. Download both ZIPs and SHA256SUMS.txt from [release v1.0.0](https://github.com/waseem39/coupled-duffing/releases/tag/v1.0.0) into a clean folder named `data`. Use the current scripts with the data assets from that release. Only load trusted checkpoints.
+
+```bash
+python -m pip install -r requirements.txt
+(cd data && sha256sum -c SHA256SUMS.txt)
+python scripts/Duffing_Study.py --data-dir data
+```
+
+[Duffing_Study.py](scripts/Duffing_Study.py) extracts the two archives, verifies the study manifest and selected checkpoints, reconstructs the splits, reruns inference and prints tables and paths to saved figures. For a separate computationally expensive run, add `--fresh --workers 3`. The historical comparator requires the release weights and scalers. The replay imports the frozen modules from the release. To work on the source in this branch, follow the fresh simulation instructions below.
 
 ## Study data
 
@@ -28,16 +39,9 @@ The study reports 12,288 accepted trajectories grouped by parameter family. The 
 | Unseen coupling | 1,536 |
 | Unseen damping | 512 |
 
-Download both files from the same release and keep the filenames unchanged.
-
-- `Duffing_Diverse_Long_Main_Data.zip` contains the main observations and part of the numerical evidence.
-- `Duffing_Diverse_Long_Study_Results.zip` supplies the unseen observations, remaining evidence, scripts, fitted weights, tables and figures.
-
-Check the release hashes with `sha256sum -c SHA256SUMS.txt` on Linux. Load only trusted checkpoints. In Colab, upload the notebook and select both ZIP files when cell 2 prompts. It stores the extracted study in Google Drive under `MyDrive/CoupledDuffing/v1`. For another version, choose a clean directory. On Linux, put both ZIPs beside the notebook and start Jupyter there. Cell 3 checks the file and checkpoint hashes. Replay runs the Python modules extracted from the release. A fresh run uses a separate directory and can require substantial CPU time and storage.
-
 ## Fresh simulations
 
-Use Linux or WSL with Python 3.12. The training driver imports POSIX fcntl. The supplied environment recorded Python 3.12.14 and PyTorch 2.8.0+cpu. The requirements reproduce the supplied version list with PyTorch added. For local notebook use, install JupyterLab separately.
+Use Linux or WSL with Python 3.12. The training driver imports POSIX fcntl. The supplied environment recorded Python 3.12.14 and PyTorch 2.8.0+cpu. The requirements reproduce the supplied version list with PyTorch added.
 
 ```bash
 python3.12 -m venv .venv
@@ -72,4 +76,4 @@ See the [schema](src/CLASS_LABELS_AND_SCHEMA.json) and [protocol](src/protocol.p
 
 ## Version and provenance
 
-The public notebook retains supplied outputs and omits editorial correspondence. The demo was run separately. For reproducibility, cite the paper and record the repository URL, release tag and commit used. See [release preparation](PUBLISH.md) for the maintainer workflow.
+This branch uses plain Python entry points. The historical v1.0.0 source snapshot predates this change. For reproducibility, cite the paper and record the repository URL, release tag and commit used. See [release preparation](PUBLISH.md) for the maintainer workflow.
